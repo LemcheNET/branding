@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <title>Lemche.NET: Guardrail</title>
+  <!-- A: the path (thick L) runs inside its guardrail (thin L). -->
+  <defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5bd9"/><stop offset="1" stop-color="#2a2f8f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#t)"/>
+  <path d="M14 13V51H50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 13V42H43" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="42" r="4" fill="#ffc247"/>
+</svg>

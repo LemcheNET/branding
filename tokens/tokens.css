@@ -1,0 +1,16 @@
+/* Lemche.NET design tokens. Source of truth: tokens.json. */
+:root {
+  --lnet-tile-start: #3d5bd9;
+  --lnet-tile-end: #2a2f8f;
+  --lnet-customer: #ffc247;
+
+  --bg: #f7f7f5; --fg: #1c1d1f; --muted: #5d6066; --card: #ffffff; --line: #e3e3df;
+  --accent: #3b6fd8; --accent-fg: #ffffff; --radius: 16px;
+  --font-web: system-ui, -apple-system, "Segoe UI", "Noto Sans", Ubuntu, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a; --fg: #ececec; --muted: #a2a5ab; --card: #1f2024; --line: #2d2f34;
+    --accent: #7aa2f7; --accent-fg: #0d1117;
+  }
+}
