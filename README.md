@@ -31,6 +31,7 @@ The tile and its indigo gradient are shared with the product icons, so the famil
 | `assets/lemchenet-180.png` | Apple touch icon |
 | `assets/lemchenet-192.png`, `assets/lemchenet-512.png` | Web app icons, avatars, social previews |
 | `tokens/tokens.json`, `tokens/tokens.css` | Colours and fonts for pages |
+| `assets/wallpapers/` | Video-call backgrounds (Teams and similar), see below |
 
 For a website, the usual set is:
 
@@ -51,6 +52,19 @@ For a website, the usual set is:
 | Muted | `#5d6066` | `#a2a5ab` | Secondary text |
 | Background | `#f7f7f5` | `#16171a` | Page |
 | Card / line | `#ffffff` / `#e3e3df` | `#1f2024` / `#2d2f34` | Surfaces and borders |
+
+## Video-call backgrounds
+
+Four backgrounds in `assets/wallpapers/`, each as SVG and as PNG at 1920×1080 and 3840×2160. In Teams, upload the 1920×1080 PNG under **Background effects → Add new**.
+
+| File stem | Look | Use it for |
+| :-- | :-- | :-- |
+| `lemchenet-background-dark` | Dark page, indigo glow, large faint mark | Default |
+| `lemchenet-background-tile` | Full tile gradient, large faint mark | Strongest brand colour; the lockup has the least contrast here |
+| `lemchenet-background-light` | Light page, faint grid, large faint mark | Daylight rooms, formal meetings |
+| `lemchenet-background-blueprint` | Dark grid, amber route only | Minimal |
+
+The centre stays empty for the person. Text sits top left, clear of the name badge Teams draws bottom left. The mark sits in the right third, beside the shoulder rather than behind the head. Your own preview is mirrored; others see the text the right way round.
 
 ## Type
 
@@ -74,7 +88,10 @@ Needs Python with fontTools, Google Chrome (headless, for the PNGs), and ImageMa
 
 ```bash
 python3 -I tools/build.py
+python3 -I tools/wallpapers.py
 ```
+
+`wallpapers.py` reads the lockups that `build.py` writes, so run it second.
 
 ## Why this mark
 
