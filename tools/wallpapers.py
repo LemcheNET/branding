@@ -47,15 +47,12 @@ def lockup(name, x=96, y=80, h=72):
     return f'<svg x="{x}" y="{y}" width="{h * vbw / 64:.1f}" height="{h}" viewBox="0 0 {vbw} 64">{body}</svg>'
 
 
-def lockup_mono(colour, opacity, x=96, y=80, h=72):
-    """The dark lockup in one colour: the mono mark and the wordmark, both in colour at opacity."""
-    body, vbw = inner("lemchenet-lockup-dark.svg")
+def mark_mono(colour, opacity, x=96, y=80, h=72):
+    """The one-colour mark, in colour at opacity."""
     mono = (ASSETS / "lemchenet-mark-mono.svg").read_text()
-    mono = re.sub(r"<title>.*?</title>", "", re.search(r"<svg[^>]*>(.*)</svg>", mono, re.S).group(1), flags=re.S)
-    body = re.sub(r"(<svg[^>]*>).*?</svg>", lambda m: m.group(1) + mono + "</svg>", body, count=1, flags=re.S)
-    body = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', 'fill="currentColor"', body)
-    return (f'<g color="{colour}" opacity="{opacity}"><svg x="{x}" y="{y}" width="{h * vbw / 64:.1f}" height="{h}" '
-            f'viewBox="0 0 {vbw} 64">{body}</svg></g>')
+    body = re.sub(r"<title>.*?</title>", "", re.search(r"<svg[^>]*>(.*)</svg>", mono, re.S).group(1), flags=re.S)
+    return (f'<g color="{colour}" opacity="{opacity}"><svg x="{x}" y="{y}" width="{h}" height="{h}" '
+            f'viewBox="0 0 64 64">{body}</svg></g>')
 
 
 def tagline(fill, x=96, baseline=196, size=26):
@@ -121,14 +118,14 @@ CONCEPTS = {
         + f'<rect width="{W}" height="{H}" fill="url(#g)"/>'
         + f'<path d="M{W} 540H1660" stroke="{CUSTOMER}" stroke-width="14" stroke-linecap="round"/>'
         + lockup("lemchenet-lockup-dark.svg") + tagline(MUTED_DARK)),
-    # The blueprint without colour or tagline: a faint one-colour lockup on the dark grid.
+    # The blueprint without colour, wordmark or tagline: the faint one-colour mark on the dark grid.
     "neutral": doc(
         "Lemche.NET background, neutral",
         f'<radialGradient id="g" cx=".5" cy=".5" r=".6"><stop offset=".3" stop-color="{BG_DARK}" stop-opacity=".9"/>'
         f'<stop offset="1" stop-color="{BG_DARK}" stop-opacity="0"/></radialGradient>',
         f'<rect width="{W}" height="{H}" fill="{BG_DARK}"/>' + grid(48, LINE_DARK, .7)
         + f'<rect width="{W}" height="{H}" fill="url(#g)"/>'
-        + lockup_mono(MUTED_DARK, .35)),
+        + mark_mono(MUTED_DARK, .35)),
 }
 
 with tempfile.TemporaryDirectory() as tmp:
