@@ -55,7 +55,7 @@ For a website, the usual set is:
 
 ## Video-call backgrounds
 
-Four backgrounds in `assets/wallpapers/`, each as SVG and as PNG at 1920×1080 and 3840×2160. In Teams, upload the 1920×1080 PNG under **Background effects → Add new**.
+Five backgrounds in `assets/wallpapers/`, each as SVG and as PNG at 1920×1080 and 3840×2160. In Teams, upload the 1920×1080 PNG under **Background effects → Add new**.
 
 | File stem | Look | Use it for |
 | :-- | :-- | :-- |
@@ -63,8 +63,9 @@ Four backgrounds in `assets/wallpapers/`, each as SVG and as PNG at 1920×1080 a
 | `lemchenet-background-tile` | Full tile gradient, large faint mark | Strongest brand colour; the lockup has the least contrast here |
 | `lemchenet-background-light` | Light page, faint grid, large faint mark | Daylight rooms, formal meetings |
 | `lemchenet-background-blueprint` | Dark grid, amber route only | Minimal |
+| `lemchenet-background-neutral` | Dark grid, faint one-colour lockup, no tagline | Meetings where the brand should stay in the background |
 
-The centre stays empty for the person. Text sits top left, clear of the name badge Teams draws bottom left. The mark sits in the right third, beside the shoulder rather than behind the head. Your own preview is mirrored; others see the text the right way round.
+The centre stays empty for the person. The lockup and tagline sit top left, clear of the name badge Teams draws bottom left. The mark sits in the right third, beside the shoulder rather than behind the head. Your own preview is mirrored; others see the text the right way round.
 
 ## Type
 
